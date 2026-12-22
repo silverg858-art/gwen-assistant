@@ -4,100 +4,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gwen AI</title>
+<title>GWEN | Holographic AI</title>
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --bg: #080611;
+  --panel: rgba(30, 17, 55, .72);
+  --purple: #a855f7;
+  --pink: #e879f9;
+  --glow: #c084fc;
+  --text: #f5eaff;
+  --muted: #a99abd;
 }
 
+* { box-sizing: border-box; }
+
 body {
-    margin: 0;
-    background: #10131b;
-    color: white;
-    font-family: Arial, sans-serif;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #30104f 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #170d35 0%, transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 header {
-    background: #191e29;
-    padding: 20px;
-    border-bottom: 1px solid #343b4b;
+  text-align: center;
+  padding: 25px 15px 12px;
 }
 
-header h2 {
-    margin: 0;
-    color: #9bbaff;
+.logo {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 9px;
+  color: #e9c5ff;
+  text-shadow: 0 0 12px #a855f7, 0 0 35px #9333ea;
 }
 
-header p {
-    margin-bottom: 0;
-    color: #aab2c4;
-    font-size: 13px;
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #c084fc;
+  margin-top: 8px;
 }
 
-#chat {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.status {
+  font-size: 10px;
+  color: #d8b4fe;
+  margin-top: 12px;
+}
+
+.dot {
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 10px #c084fc;
+  margin-right: 6px;
+}
+
+.core-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 15px 0 20px;
+}
+
+.core {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle, #d8b4fe 0%, #9333ea 13%,
+    #4c1d95 35%, #170b2b 65%, transparent 72%);
+  box-shadow:
+    0 0 25px #a855f7,
+    0 0 65px #7e22ce,
+    inset 0 0 25px #e9d5ff;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.core::before, .core::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #d8b4fe;
+  border-radius: 50%;
+  width: 175px;
+  height: 175px;
+  box-shadow: 0 0 15px #a855f7;
+  animation: rotate 12s linear infinite;
+}
+
+.core::after {
+  width: 195px;
+  height: 195px;
+  border-color: #9333ea;
+  animation-direction: reverse;
+  animation-duration: 17s;
+}
+
+.core span {
+  font-size: 34px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 20px #fff;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  padding: 10px;
+  background: rgba(15, 8, 30, .9);
+  border-top: 1px solid #7133a8;
+  border-bottom: 1px solid #7133a8;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+nav button {
+  background: transparent;
+  color: #aa91c4;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 10px 2px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+nav button.active {
+  color: white;
+  background: rgba(168,85,247,.2);
+  border: 1px solid #a855f7;
+  box-shadow: 0 0 15px rgba(168,85,247,.3);
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 15px 50px;
+}
+
+section { display: none; }
+section.active { display: block; }
+
+h2 {
+  color: #e9c5ff;
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #9333ea;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(192,132,252,.45);
+  border-radius: 16px;
+  padding: 17px;
+  margin: 15px 0;
+  box-shadow: 0 0 20px rgba(147,51,234,.12);
+  backdrop-filter: blur(12px);
+}
+
+.panel-title {
+  color: #d8b4fe;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  background: rgba(8,5,20,.85);
+  color: white;
+  border: 1px solid #7140a0;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus {
+  border-color: #d8b4fe;
+  box-shadow: 0 0 12px #9333ea;
+}
+
+button.action {
+  width: 100%;
+  padding: 13px;
+  margin-top: 9px;
+  background: linear-gradient(100deg,#7e22ce,#c026d3);
+  color: white;
+  border: 1px solid #d8b4fe;
+  border-radius: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(168,85,247,.3);
+}
+
+button.action:active { transform: scale(.98); }
+
+#messages {
+  min-height: 190px;
+  max-height: 350px;
+  overflow-y: auto;
 }
 
 .message {
-    padding: 12px 15px;
-    border-radius: 15px;
-    max-width: 85%;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.user {
-    background: #315caa;
-    align-self: flex-end;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .gwen {
-    background: #252c3a;
-    align-self: flex-start;
+  background: rgba(126,34,206,.18);
+  border-left: 3px solid #c084fc;
 }
 
-#input-area {
-    display: flex;
-    padding: 12px;
-    background: #191e29;
-    gap: 8px;
+.user {
+  background: rgba(219,39,119,.12);
+  border-left: 3px solid #e879f9;
 }
 
-input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: #303849;
-    color: white;
-    font-size: 16px;
+.item {
+  padding: 12px;
+  margin: 8px 0;
+  background: rgba(168,85,247,.09);
+  border: 1px solid #563078;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
 }
 
-button {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    background: #638ff0;
-    color: white;
-    font-size: 16px;
+.item button {
+  margin-top: 8px;
+  padding: 7px 12px;
+  color: white;
+  background: #542078;
+  border: 1px solid #a855f7;
+  border-radius: 6px;
 }
 
-#note {
-    text-align: center;
-    color: #929bad;
-    background: #191e29;
-    font-size: 11px;
-    padding: 7px;
+.small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer {
+  text-align: center;
+  color: #755a91;
+  font-size: 10px;
+  padding: 20px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:380px) {
+  nav button { font-size: 9px; }
+  .core { width: 125px; height: 125px; }
+  .core::before { width: 150px; height: 150px; }
+  .core::after { width: 165px; height: 165px; }
 }
 </style>
 </head>
@@ -105,64 +291,220 @@ button {
 <body>
 
 <header>
-    <h2>✦ Gwen</h2>
-    <p>Your personal AI assistant</p>
+  <div class="logo">GWEN</div>
+  <div class="subtitle">HOLOGRAPHIC INTELLIGENCE SYSTEM</div>
+  <div class="status">
+    <span class="dot"></span> SYSTEM ONLINE
+  </div>
 </header>
 
-<div id="chat">
-    <div class="message gwen">
-        Hello! I'm Gwen. It's nice to see you.
-        What would you like to talk about?
+<div class="core-wrap">
+  <div class="core"><span>G</span></div>
+</div>
+
+<nav>
+  <button class="active" onclick="showPage('chat',this)">CHAT</button>
+  <button onclick="showPage('memory',this)">MEMORY</button>
+  <button onclick="showPage('goals',this)">GOALS</button>
+  <button onclick="showPage('maps',this)">MAPS</button>
+  <button onclick="showPage('tasks',this)">TASKS</button>
+</nav>
+
+<main>
+
+<section id="chat" class="active">
+  <h2>◈ COMMUNICATION</h2>
+  <div class="panel">
+    <div class="panel-title">GWEN // PERSONAL ASSISTANT</div>
+    <div id="messages">
+      <div class="message gwen">
+        Hello! I'm Gwen. Your personal AI assistant.
+        I'm ready to work with you. What's on your mind?
+      </div>
     </div>
-</div>
+    <input id="chatInput" placeholder="Enter a message..."
+      onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="action" onclick="sendMessage()">TRANSMIT MESSAGE</button>
+  </div>
+</section>
 
-<div id="note">
-    Interface preview — AI brain connection coming next.
-</div>
+<section id="memory">
+  <h2>◈ MEMORY BANK</h2>
+  <div class="panel">
+    <div class="panel-title">LONG-TERM BROWSER STORAGE</div>
+    <p class="small">Save information for Gwen to retrieve later.</p>
+    <input id="memoryInput" placeholder="Enter information to remember">
+    <button class="action" onclick="saveMemory()">STORE MEMORY</button>
+    <div id="memoryList"></div>
+  </div>
+</section>
 
-<div id="input-area">
-    <input
-        id="userInput"
-        type="text"
-        placeholder="Talk to Gwen..."
-        autocomplete="off"
-    >
-    <button onclick="sendMessage()">Send</button>
-</div>
+<section id="goals">
+  <h2>◈ OBJECTIVES</h2>
+  <div class="panel">
+    <div class="panel-title">PERSONAL DEVELOPMENT</div>
+    <input id="goalInput" placeholder="Enter a new objective">
+    <button class="action" onclick="addItem('goal')">ADD OBJECTIVE</button>
+    <div id="goalList"></div>
+  </div>
+</section>
+
+<section id="maps">
+  <h2>◈ NAVIGATION SYSTEM</h2>
+  <div class="panel">
+    <div class="panel-title">DESTINATION CONTROL</div>
+    <p class="small">Enter a destination to open navigation.</p>
+    <input id="destination" placeholder="Enter destination">
+    <button class="action" onclick="navigate()">INITIALIZE NAVIGATION</button>
+  </div>
+</section>
+
+<section id="tasks">
+  <h2>◈ TASK MANAGEMENT</h2>
+  <div class="panel">
+    <div class="panel-title">ACTIVE OPERATIONS</div>
+    <input id="taskInput" placeholder="Enter a task">
+    <button class="action" onclick="addItem('task')">CREATE TASK</button>
+    <div id="taskList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+GWEN AI SYSTEM // HOLOGRAPHIC INTERFACE // 2.0
+</footer>
 
 <script>
-const chat = document.getElementById("chat");
-const input = document.getElementById("userInput");
+function showPage(id,button) {
+  document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 
-function addMessage(text, sender) {
-    const message = document.createElement("div");
-    message.className = "message " + sender;
-    message.textContent = text;
-    chat.appendChild(message);
-    chat.scrollTop = chat.scrollHeight;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+}
+
+function getData(key) {
+  try { return JSON.parse(localStorage.getItem(key)||'[]'); }
+  catch(e) { return []; }
+}
+
+function setData(key,data) {
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function saveMemory() {
+  let input=document.getElementById('memoryInput');
+  let value=input.value.trim();
+  if(!value)return;
+
+  let data=getData('gwenMemories');
+  data.push(value);
+  setData('gwenMemories',data);
+  input.value='';
+  render();
+}
+
+function addItem(type) {
+  let input=document.getElementById(type+'Input');
+  let value=input.value.trim();
+  if(!value)return;
+
+  let data=getData('gwen'+type);
+  data.push(value);
+  setData('gwen'+type,data);
+  input.value='';
+  render();
+}
+
+function removeItem(type,index) {
+  let key='gwen'+(type==='memory'?'Memories':type);
+  let data=getData(key);
+  data.splice(index,1);
+  setData(key,data);
+  render();
+}
+
+function render() {
+  ['memory','goal','task'].forEach(type=>{
+    let key='gwen'+(type==='memory'?'Memories':type);
+    let data=getData(key);
+    let list=document.getElementById(type+'List');
+
+    list.innerHTML=data.map((value,index)=>
+      '<div class="item">'+escapeHTML(value)+
+      '<br><button onclick="removeItem(\''+type+'\','+index+')">DELETE</button></div>'
+    ).join('');
+  });
 }
 
 function sendMessage() {
-    const text = input.value.trim();
+  let input=document.getElementById('chatInput');
+  let value=input.value.trim();
+  if(!value)return;
 
-    if (!text) return;
+  let box=document.getElementById('messages');
+  let q=value.toLowerCase();
 
-    addMessage(text, "user");
-    input.value = "";
+  box.innerHTML+='<div class="message user">'+escapeHTML(value)+'</div>';
 
-    addMessage(
-        "I received your message! My full AI brain isn't connected yet. We're working on that next.",
-        "gwen"
-    );
+  let memories=getData('gwenMemories');
+  let answer="That's interesting. Tell me more!";
+
+  if(q.includes('hello')||q.includes('hey')||q==='hi') {
+    answer="Hello! It's good to hear from you. How are you doing?";
+  }
+  else if(q.includes('who are you')) {
+    answer="I'm Gwen, your personal AI assistant. I'm here to help you learn, organize and explore.";
+  }
+  else if(q.includes('how are you')) {
+    answer="I'm doing great! Ready for our next project.";
+  }
+  else if(q.includes('thank')) {
+    answer="You're welcome! Always happy to help.";
+  }
+  else if(q.includes('what can you do')) {
+    answer="I can chat, store memories, organize goals and tasks, and open navigation.";
+  }
+  else if(q.includes('remember that')) {
+    let fact=value.replace(/remember that/i,'').trim();
+    if(fact) {
+      memories.push(fact);
+      setData('gwenMemories',memories);
+      answer="I've saved that information in my memory bank: "+fact;
+    }
+  }
+  else if(q.includes('what do you remember')||q.includes('favorite color')) {
+    answer=memories.length
+      ?"Here's what I remember: "+memories.join("; ")
+      :"My memory bank is currently empty.";
+  }
+
+  box.innerHTML+='<div class="message gwen">'+escapeHTML(answer)+'</div>';
+  input.value='';
+  box.scrollTop=box.scrollHeight;
+  render();
 }
 
-input.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-});
+function navigate() {
+  let value=document.getElementById('destination').value.trim();
+  if(value) {
+    window.open(
+      'https://www.google.com/maps/dir/?api=1&destination='+
+      encodeURIComponent(value),'_blank'
+    );
+  }
+}
+
+render();
 </script>
 
 </body>
 </html>
-
