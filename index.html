@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gwen AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #10131b;
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #191e29;
+    padding: 20px;
+    border-bottom: 1px solid #343b4b;
+}
+
+header h2 {
+    margin: 0;
+    color: #9bbaff;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #aab2c4;
+    font-size: 13px;
+}
+
+#chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 15px;
+    max-width: 85%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #315caa;
+    align-self: flex-end;
+}
+
+.gwen {
+    background: #252c3a;
+    align-self: flex-start;
+}
+
+#input-area {
+    display: flex;
+    padding: 12px;
+    background: #191e29;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #303849;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: #638ff0;
+    color: white;
+    font-size: 16px;
+}
+
+#note {
+    text-align: center;
+    color: #929bad;
+    background: #191e29;
+    font-size: 11px;
+    padding: 7px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>✦ Gwen</h2>
+    <p>Your personal AI assistant</p>
+</header>
+
+<div id="chat">
+    <div class="message gwen">
+        Hello! I'm Gwen. It's nice to see you.
+        What would you like to talk about?
+    </div>
+</div>
+
+<div id="note">
+    Interface preview — AI brain connection coming next.
+</div>
+
+<div id="input-area">
+    <input
+        id="userInput"
+        type="text"
+        placeholder="Talk to Gwen..."
+        autocomplete="off"
+    >
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+
+function addMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = "message " + sender;
+    message.textContent = text;
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    addMessage(
+        "I received your message! My full AI brain isn't connected yet. We're working on that next.",
+        "gwen"
+    );
+}
+
+input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
