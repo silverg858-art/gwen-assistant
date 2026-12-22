@@ -7,7 +7,7 @@ from datetime import datetime
 # GWEN V1.0 - PERSONAL AI ASSISTANT
 # ==========================================
 
-MEMORY_FILE = "nova_memory.json"
+MEMORY_FILE = "gwen_memory.json"
 
 
 # ==========================================
